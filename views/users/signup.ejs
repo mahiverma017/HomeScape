@@ -1,0 +1,103 @@
+<% layout('/layouts/boilerplate') -%>
+
+
+    <div class="row justify-content-center align-items-center">
+        <div class="col-md-5">
+
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-5">
+
+                    <!-- Header -->
+                    <div class="text-center mb-4">
+                        <div class="page-icon mb-3">
+                            <i class="bi bi-person-plus-fill"></i>
+                        </div>
+                        <h2 class="fw-bold">Create Account</h2>
+                        <p class="text-muted mb-0">
+                            Join HomeScape and start exploring amazing stays.
+                        </p>
+                    </div>
+
+                    <form method="post" action="/signup" class="needs-validation" novalidate>
+                        <div class="mb-3 mt-4">
+                            <label for="username" class="form-label">
+                                <i class="bi bi-person me-2"></i>
+                                Username
+                            </label>
+                            <input name="username" type="text" class="form-control" required>
+                            <div class="invalid-feedback">
+                                Please enter a username
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                <i class="bi bi-envelope me-2"></i>
+                                Email
+                            </label>
+                            <input name="email" type="text" class="form-control" required>
+                            <div class="invalid-feedback">
+                                Please enter a email
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">
+                                <i class="bi bi-lock me-2"></i>
+                                Password
+                            </label>
+
+                            <div class="input-group">
+                                <input id="password" name="password" type="password" class="form-control" required>
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                    <i class="bi bi-eye" id="toggleIcon"></i>
+                                </button>
+                                <div class="invalid-feedback">
+                                    Please enter a password
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Button -->
+                        <div class="d-grid">
+                            <button class="btn custom-btn btn-lg">
+                                <i class="bi bi-person-plus me-2"></i>
+                                Create Account
+                            </button>
+                        </div>
+
+                        <!-- Login Link -->
+                        <div class="text-center mt-4">
+                            <small class="text-muted">
+                                Already have an account?
+                                <a href="/login" class="text-danger text-decoration-none ">
+                                    <b>Login</b>
+                                </a>
+                            </small>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <script>
+        const togglePassword = document.querySelector("#togglePassword");
+        const password = document.querySelector("#password");
+        const toggleIcon = document.querySelector("#toggleIcon");
+
+        togglePassword.addEventListener("click", function () {
+            const isPassword = password.type === "password";
+
+            // Show or hide password
+            password.type = isPassword ? "text" : "password";
+
+            // Change eye icon
+            toggleIcon.classList.toggle("bi-eye");
+            toggleIcon.classList.toggle("bi-eye-slash");
+        });
+    </script>
