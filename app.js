@@ -81,9 +81,6 @@ const sessionOptions = {
 
 
 
-// app.get('/', (req, res) => {
-//     res.send("Root route");
-// });
 
 
 app.use(session(sessionOptions));
@@ -108,9 +105,15 @@ app.use((req, res, next) => {
 
 
 
+app.get('/', (req, res) => {
+    res.redirect("/listings");
+});
+
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
+
+
 
 // app.get('/testListing', async(req, res) =>{
 //     let sampleListing = new Listing({
